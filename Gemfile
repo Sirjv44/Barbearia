@@ -28,7 +28,7 @@ gem 'chronic'
 
 # Background Jobs
 gem 'sidekiq'
-gem 'redis', '~> 4.0'
+gem 'redis', '~> 5.4'
 
 # Configuration
 gem 'dotenv-rails'
