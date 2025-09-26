@@ -1,0 +1,201 @@
+<div class="container py-5">
+  <div class="row">
+    <div class="col-lg-12">
+      <!-- Header Section -->
+      <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold mb-3">
+          Nossos <span class="text-warning">Serviços</span>
+        </h1>
+        <p class="lead text-muted">
+          Serviços premium para o homem moderno com qualidade excepcional
+        </p>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="row">
+        <% @services.each do |service| %>
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="service-card h-100 bg-white border-0 shadow-hover rounded-4 overflow-hidden">
+              <div class="service-image position-relative">
+                <% if service.image_url.present? %>
+                  <%= image_tag service.image_url, 
+                      alt: service.name,
+                      class: "img-fluid w-100",
+                      style: "height: 200px; object-fit: cover;" %>
+                <% else %>
+                  <div class="service-placeholder d-flex align-items-center justify-content-center bg-light" 
+                       style="height: 200px;">
+                    <i class="fas fa-cut fa-4x text-warning"></i>
+                  </div>
+                <% end %>
+                <div class="service-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                  <div class="service-icon">
+                    <i class="fas fa-cut fa-3x text-white"></i>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="service-content p-4">
+                <div class="service-header mb-3">
+                  <h4 class="service-title fw-bold mb-2"><%= service.name %></h4>
+                  <div class="service-price text-warning fw-bold h5 mb-0">
+                    <%= service.formatted_price %>
+                  </div>
+                </div>
+                
+                <p class="service-description text-muted mb-3">
+                  <%= service.description %>
+                </p>
+                
+                <div class="service-meta mb-4">
+                  <div class="d-flex align-items-center text-muted">
+                    <i class="fas fa-clock me-2"></i>
+                    <span><%= service.formatted_duration %></span>
+                  </div>
+                </div>
+                
+                <div class="service-stats mb-4">
+                  <div class="row text-center">
+                    <div class="col-6">
+                      <div class="stat-item">
+                        <div class="stat-number text-warning fw-bold">
+                          <%= service.appointments.completed.count %>
+                        </div>
+                        <div class="stat-label small text-muted">
+                          Realizados
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="stat-item">
+                        <div class="stat-number text-success fw-bold">4.9</div>
+                        <div class="stat-label small text-muted">
+                          Avaliação
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="text-center">
+                  <% if user_signed_in? %>
+                    <%= link_to new_appointment_path(service_id: service.id), 
+                        class: "btn btn-warning w-100" do %>
+                      <i class="fas fa-calendar-alt me-2"></i>
+                      Agendar Serviço
+                    <% end %>
+                  <% else %>
+                    <%= link_to new_user_session_path, 
+                        class: "btn btn-outline-warning w-100" do %>
+                      <i class="fas fa-sign-in-alt me-2"></i>
+                      Entre para Agendar
+                    <% end %>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- CTA Section -->
+      <div class="text-center mt-5">
+        <div class="cta-section bg-dark text-white rounded-4 p-5">
+          <h3 class="fw-bold mb-3">
+            Não encontrou o que procura?
+          </h3>
+          <p class="lead mb-4 opacity-75">
+            Entre em contato conosco e montaremos um pacote personalizado para você
+          </p>
+          <div class="cta-buttons">
+            <a href="tel:(11)99999-9999" class="btn btn-warning btn-lg me-3 mb-2">
+              <i class="fas fa-phone me-2"></i>
+              Ligar Agora
+            </a>
+            <a href="mailto:contato@barbershoppro.com" class="btn btn-outline-light btn-lg mb-2">
+              <i class="fas fa-envelope me-2"></i>
+              Enviar E-mail
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.service-card {
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+}
+
+.service-image {
+  overflow: hidden;
+}
+
+.service-overlay {
+  background: rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.service-card:hover .service-overlay {
+  opacity: 1;
+}
+
+.service-icon {
+  transform: scale(0.8);
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+  transform: scale(1);
+}
+
+.service-content {
+  position: relative;
+  z-index: 2;
+}
+
+.service-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.service-title {
+  color: #212529;
+}
+
+.service-stats {
+  border-top: 1px solid #e9ecef;
+  border-bottom: 1px solid #e9ecef;
+  padding: 1rem 0;
+}
+
+.stat-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.cta-section {
+  background: linear-gradient(135deg, #212529 0%, #495057 100%);
+}
+
+@media (max-width: 768px) {
+  .service-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .cta-buttons .btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+}
+</style>

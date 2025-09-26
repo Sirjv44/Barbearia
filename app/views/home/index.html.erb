@@ -1,0 +1,198 @@
+<section class="hero-section bg-dark text-light position-relative overflow-hidden">
+  <div class="hero-background"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center min-vh-100 py-5">
+      <div class="col-lg-6">
+        <div class="hero-content">
+          <h1 class="display-3 fw-bold mb-4 hero-title">
+            Cortes que 
+            <span class="text-warning">Definem</span> 
+            Seu Estilo
+          </h1>
+          <p class="lead mb-4 opacity-75">
+            Experiência premium em barbearia com profissionais especializados.
+            Cortes modernos, barba impecável e atendimento personalizado.
+          </p>
+          <div class="hero-buttons">
+            <%= link_to new_appointment_path, class: "btn btn-warning btn-lg me-3 mb-3" do %>
+              <i class="fas fa-calendar-alt me-2"></i>
+              Agendar Horário
+            <% end %>
+            <%= link_to services_path, class: "btn btn-outline-light btn-lg mb-3" do %>
+              <i class="fas fa-cut me-2"></i>
+              Ver Serviços
+            <% end %>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <div class="hero-image">
+          <img src="https://images.pexels.com/photos/1319460/pexels-photo-1319460.jpeg?auto=compress&cs=tinysrgb&w=800" 
+               alt="Barbearia Premium" 
+               class="img-fluid rounded-4 shadow-lg hero-img">
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator">
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section py-5 bg-warning">
+  <div class="container">
+    <div class="row text-center text-dark">
+      <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+        <div class="stat-item">
+          <i class="fas fa-users fa-3x mb-3"></i>
+          <h3 class="fw-bold">1000+</h3>
+          <p class="mb-0">Clientes Satisfeitos</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+        <div class="stat-item">
+          <i class="fas fa-cut fa-3x mb-3"></i>
+          <h3 class="fw-bold">5000+</h3>
+          <p class="mb-0">Cortes Realizados</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+        <div class="stat-item">
+          <i class="fas fa-star fa-3x mb-3"></i>
+          <h3 class="fw-bold">4.9</h3>
+          <p class="mb-0">Avaliação Média</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-item">
+          <i class="fas fa-clock fa-3x mb-3"></i>
+          <h3 class="fw-bold">5</h3>
+          <p class="mb-0">Anos de Experiência</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-4 fw-bold mb-3">Nossos <span class="text-warning">Serviços</span></h2>
+      <p class="lead text-muted">Serviços premium para o homem moderno</p>
+    </div>
+
+    <div class="row">
+      <% @featured_services.each do |service| %>
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="service-card h-100 bg-white rounded-4 shadow-hover p-4">
+            <div class="service-icon text-center mb-3">
+              <i class="fas fa-cut fa-3x text-warning"></i>
+            </div>
+            <h4 class="text-center mb-3 fw-bold"><%= service.name %></h4>
+            <p class="text-muted text-center mb-4"><%= service.description %></p>
+            <div class="text-center">
+              <div class="price mb-3">
+                <span class="h3 text-warning fw-bold"><%= service.formatted_price %></span>
+              </div>
+              <div class="duration text-muted mb-3">
+                <i class="fas fa-clock me-2"></i>
+                <%= service.formatted_duration %>
+              </div>
+              <%= link_to new_appointment_path, class: "btn btn-outline-dark w-100" do %>
+                <i class="fas fa-calendar-alt me-2"></i>
+                Agendar
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="text-center mt-4">
+      <%= link_to services_path, class: "btn btn-warning btn-lg" do %>
+        <i class="fas fa-th-large me-2"></i>
+        Ver Todos os Serviços
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="why-section py-5 bg-light">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-5 mb-lg-0">
+        <img src="https://images.pexels.com/photos/1813272/pexels-photo-1813272.jpeg?auto=compress&cs=tinysrgb&w=800" 
+             alt="Profissional da Barbearia" 
+             class="img-fluid rounded-4 shadow">
+      </div>
+      <div class="col-lg-6">
+        <h2 class="display-5 fw-bold mb-4">Por que nos <span class="text-warning">Escolher?</span></h2>
+        
+        <div class="feature-list">
+          <div class="feature-item d-flex mb-4">
+            <div class="feature-icon me-3">
+              <i class="fas fa-certificate fa-2x text-warning"></i>
+            </div>
+            <div class="feature-content">
+              <h5 class="fw-bold mb-2">Profissionais Certificados</h5>
+              <p class="text-muted mb-0">Barbeiros experientes e qualificados com técnicas modernas.</p>
+            </div>
+          </div>
+
+          <div class="feature-item d-flex mb-4">
+            <div class="feature-icon me-3">
+              <i class="fas fa-spa fa-2x text-warning"></i>
+            </div>
+            <div class="feature-content">
+              <h5 class="fw-bold mb-2">Ambiente Premium</h5>
+              <p class="text-muted mb-0">Espaço moderno e confortável para sua melhor experiência.</p>
+            </div>
+          </div>
+
+          <div class="feature-item d-flex mb-4">
+            <div class="feature-icon me-3">
+              <i class="fas fa-mobile-alt fa-2x text-warning"></i>
+            </div>
+            <div class="feature-content">
+              <h5 class="fw-bold mb-2">Agendamento Online</h5>
+              <p class="text-muted mb-0">Sistema prático de agendamento pelo site ou aplicativo.</p>
+            </div>
+          </div>
+
+          <div class="feature-item d-flex">
+            <div class="feature-icon me-3">
+              <i class="fas fa-heart fa-2x text-warning"></i>
+            </div>
+            <div class="feature-content">
+              <h5 class="fw-bold mb-2">Atendimento Personalizado</h5>
+              <p class="text-muted mb-0">Cada cliente é único, por isso oferecemos serviços personalizados.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5 bg-dark text-light">
+  <div class="container text-center">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h2 class="display-4 fw-bold mb-3">Pronto para um <span class="text-warning">Novo Visual?</span></h2>
+        <p class="lead mb-4 opacity-75">
+          Agende seu horário agora e descubra por que somos a barbearia preferida da cidade.
+        </p>
+        <%= link_to new_appointment_path, class: "btn btn-warning btn-lg px-5" do %>
+          <i class="fas fa-calendar-check me-2"></i>
+          Agendar Agora
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>

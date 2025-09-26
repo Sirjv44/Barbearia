@@ -1,0 +1,200 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-lg">
+        <div class="card-header bg-<%= @appointment.status_color %> text-white text-center py-4">
+          <h2 class="mb-0 fw-bold">
+            <i class="fas fa-calendar-check me-2"></i>
+            Agendamento #<%= @appointment.id.to_s.last(8).upcase %>
+          </h2>
+          <p class="mb-0 opacity-75">Detalhes do seu agendamento</p>
+        </div>
+        
+        <div class="card-body p-5">
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <div class="info-item mb-4">
+                <h6 class="text-muted text-uppercase fw-bold mb-2">
+                  <i class="fas fa-calendar-alt me-2"></i>
+                  Data e Hora
+                </h6>
+                <p class="h4 fw-bold text-dark mb-0">
+                  <%= @appointment.scheduled_at.strftime("%d/%m/%Y às %H:%M") %>
+                </p>
+              </div>
+              
+              <div class="info-item mb-4">
+                <h6 class="text-muted text-uppercase fw-bold mb-2">
+                  <i class="fas fa-user me-2"></i>
+                  Barbeiro
+                </h6>
+                <div class="d-flex align-items-center">
+                  <div class="avatar-lg bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center me-3">
+                    <%= @appointment.barber.initials %>
+                  </div>
+                  <div>
+                    <p class="h5 fw-bold mb-0"><%= @appointment.barber.full_name %></p>
+                    <small class="text-muted">Barbeiro Profissional</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="info-item mb-4">
+                <h6 class="text-muted text-uppercase fw-bold mb-2">
+                  <i class="fas fa-flag me-2"></i>
+                  Status
+                </h6>
+                <span class="badge bg-<%= @appointment.status_color %> fs-6 px-3 py-2">
+                  <%= t("appointment_statuses.#{@appointment.status}") %>
+                </span>
+              </div>
+              
+              <div class="info-item mb-4">
+                <h6 class="text-muted text-uppercase fw-bold mb-2">
+                  <i class="fas fa-dollar-sign me-2"></i>
+                  Valor Total
+                </h6>
+                <p class="h4 fw-bold text-warning mb-0">
+                  <%= number_to_currency(@appointment.total_price) %>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="services-section mb-4">
+            <h6 class="text-muted text-uppercase fw-bold mb-3">
+              <i class="fas fa-cut me-2"></i>
+              Serviços Agendados
+            </h6>
+            <div class="row">
+              <% @appointment.services.each do |service| %>
+                <div class="col-lg-6 mb-3">
+                  <div class="service-item border rounded-3 p-3">
+                    <div class="d-flex justify-content-between align-items-start">
+                      <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-1"><%= service.name %></h6>
+                        <p class="text-muted mb-2"><%= service.description %></p>
+                        <small class="text-muted">
+                          <i class="fas fa-clock me-1"></i>
+                          <%= service.formatted_duration %>
+                        </small>
+                      </div>
+                      <span class="text-warning fw-bold">
+                        <%= service.formatted_price %>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          </div>
+
+          <% if @appointment.notes.present? %>
+            <div class="notes-section mb-4">
+              <h6 class="text-muted text-uppercase fw-bold mb-3">
+                <i class="fas fa-sticky-note me-2"></i>
+                Observações
+              </h6>
+              <div class="alert alert-light border">
+                <p class="mb-0"><%= @appointment.notes %></p>
+              </div>
+            </div>
+          <% end %>
+
+          <div class="appointment-timeline mb-4">
+            <h6 class="text-muted text-uppercase fw-bold mb-3">
+              <i class="fas fa-clock me-2"></i>
+              Duração Estimada
+            </h6>
+            <div class="timeline-info bg-light rounded-3 p-3">
+              <div class="row text-center">
+                <div class="col-md-4">
+                  <div class="timeline-item">
+                    <i class="fas fa-play-circle fa-2x text-success mb-2"></i>
+                    <p class="fw-bold mb-1">Início</p>
+                    <small class="text-muted">
+                      <%= @appointment.scheduled_at.strftime("%H:%M") %>
+                    </small>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="timeline-item">
+                    <i class="fas fa-hourglass-half fa-2x text-warning mb-2"></i>
+                    <p class="fw-bold mb-1">Duração</p>
+                    <small class="text-muted">
+                      <%= @appointment.duration_in_minutes %> minutos
+                    </small>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="timeline-item">
+                    <i class="fas fa-stop-circle fa-2x text-danger mb-2"></i>
+                    <p class="fw-bold mb-1">Término</p>
+                    <small class="text-muted">
+                      <%= @appointment.end_time.strftime("%H:%M") %>
+                    </small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <%= link_to appointments_path, class: "btn btn-outline-primary btn-lg me-3" do %>
+              <i class="fas fa-arrow-left me-2"></i>
+              Voltar aos Agendamentos
+            <% end %>
+            
+            <% if @appointment.can_be_cancelled? %>
+              <%= link_to cancel_appointment_path(@appointment), 
+                  method: :patch,
+                  class: "btn btn-outline-danger btn-lg",
+                  confirm: "Tem certeza que deseja cancelar este agendamento?" do %>
+                <i class="fas fa-times me-2"></i>
+                Cancelar Agendamento
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.avatar-lg {
+  width: 60px;
+  height: 60px;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.info-item {
+  position: relative;
+}
+
+.services-section .service-item {
+  background: #fafafa;
+  transition: all 0.3s ease;
+}
+
+.services-section .service-item:hover {
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.timeline-info {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.timeline-item {
+  padding: 1rem;
+}
+
+.notes-section .alert {
+  background: rgba(255, 193, 7, 0.1);
+  border-color: rgba(255, 193, 7, 0.3);
+}
+</style>

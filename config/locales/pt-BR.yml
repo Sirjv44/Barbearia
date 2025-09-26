@@ -1,0 +1,76 @@
+pt-BR:
+  appointment_statuses:
+    pending: "Pendente"
+    confirmed: "Confirmado"
+    in_progress: "Em Andamento"
+    completed: "Concluído"
+    cancelled: "Cancelado"
+    no_show: "Não Compareceu"
+  
+  user_roles:
+    client: "Cliente"
+    barber: "Barbeiro"
+    admin: "Administrador"
+    
+  activerecord:
+    models:
+      user: "Usuário"
+      appointment: "Agendamento"
+      service: "Serviço"
+      appointment_service: "Serviço do Agendamento"
+    
+    attributes:
+      user:
+        first_name: "Nome"
+        last_name: "Sobrenome"
+        email: "E-mail"
+        phone: "Telefone"
+        role: "Função"
+        password: "Senha"
+        password_confirmation: "Confirmação da Senha"
+        
+      appointment:
+        user: "Cliente"
+        barber: "Barbeiro"
+        scheduled_at: "Data e Hora"
+        status: "Status"
+        notes: "Observações"
+        total_price: "Valor Total"
+        
+      service:
+        name: "Nome"
+        description: "Descrição"
+        price: "Preço"
+        duration: "Duração (minutos)"
+        active: "Ativo"
+        image_url: "URL da Imagem"
+        
+    errors:
+      models:
+        user:
+          attributes:
+            email:
+              taken: "já está em uso"
+              invalid: "não é válido"
+            phone:
+              invalid: "não é válido"
+              
+        appointment:
+          attributes:
+            scheduled_at:
+              blank: "é obrigatório"
+              
+  time:
+    formats:
+      short: "%d/%m/%Y %H:%M"
+      long: "%d de %B de %Y às %H:%M"
+      
+  date:
+    formats:
+      short: "%d/%m/%Y"
+      long: "%d de %B de %Y"
+    
+    month_names: [~, Janeiro, Fevereiro, Março, Abril, Maio, Junho, Julho, Agosto, Setembro, Outubro, Novembro, Dezembro]
+    abbr_month_names: [~, Jan, Fev, Mar, Abr, Mai, Jun, Jul, Ago, Set, Out, Nov, Dez]
+    day_names: [Domingo, Segunda, Terça, Quarta, Quinta, Sexta, Sábado]
+    abbr_day_names: [Dom, Seg, Ter, Qua, Qui, Sex, Sáb]

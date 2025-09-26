@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento Confirmado</title>
+    <style>
+      body { 
+        font-family: 'Segoe UI', Arial, sans-serif; 
+        line-height: 1.6; 
+        color: #333; 
+        margin: 0; 
+        padding: 0;
+        background-color: #f8f9fa;
+      }
+      .container { 
+        max-width: 600px; 
+        margin: 0 auto; 
+        background: white; 
+        padding: 0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .header {
+        background: linear-gradient(135deg, #212529 0%, #495057 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: bold;
+      }
+      .header .logo {
+        color: #ffc107;
+        font-size: 18px;
+        margin-bottom: 10px;
+      }
+      .content { 
+        padding: 30px; 
+      }
+      .appointment-card {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        border-left: 4px solid #ffc107;
+      }
+      .appointment-detail {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #dee2e6;
+      }
+      .appointment-detail:last-child {
+        margin-bottom: 0;
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .label { 
+        font-weight: bold; 
+        color: #495057;
+      }
+      .value { 
+        color: #212529; 
+      }
+      .services-list {
+        background: white;
+        border-radius: 6px;
+        padding: 15px;
+        margin: 10px 0;
+      }
+      .service-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #e9ecef;
+      }
+      .service-item:last-child {
+        border-bottom: none;
+      }
+      .service-name {
+        font-weight: 500;
+      }
+      .service-price {
+        color: #ffc107;
+        font-weight: bold;
+      }
+      .total {
+        background: #212529;
+        color: white;
+        padding: 15px;
+        border-radius: 6px;
+        text-align: center;
+        margin: 20px 0;
+      }
+      .total-amount {
+        font-size: 24px;
+        font-weight: bold;
+        color: #ffc107;
+      }
+      .footer { 
+        background: #f8f9fa; 
+        padding: 30px; 
+        text-align: center; 
+        color: #6c757d;
+        border-top: 1px solid #dee2e6;
+      }
+      .contact-info {
+        margin: 20px 0;
+      }
+      .contact-item {
+        display: inline-block;
+        margin: 0 15px;
+        color: #495057;
+      }
+      @media (max-width: 600px) {
+        .container { margin: 0 10px; }
+        .appointment-detail { flex-direction: column; align-items: flex-start; }
+        .contact-item { display: block; margin: 5px 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="logo">✂️ BarberShop Pro</div>
+        <h1>Agendamento Confirmado!</h1>
+        <p>Seu horário foi agendado com sucesso</p>
+      </div>
+      
+      <div class="content">
+        <p>Olá <strong><%= @user.first_name %></strong>,</p>
+        
+        <p>Seu agendamento na <strong>BarberShop Pro</strong> foi confirmado com sucesso! Confira os detalhes abaixo:</p>
+        
+        <div class="appointment-card">
+          <div class="appointment-detail">
+            <span class="label">📅 Data e Hora:</span>
+            <span class="value"><%= @appointment.scheduled_at.strftime("%d/%m/%Y às %H:%M") %></span>
+          </div>
+          
+          <div class="appointment-detail">
+            <span class="label">✂️ Barbeiro:</span>
+            <span class="value"><%= @barber.full_name %></span>
+          </div>
+          
+          <div class="appointment-detail">
+            <span class="label">🏷️ Status:</span>
+            <span class="value">Confirmado</span>
+          </div>
+        </div>
+        
+        <h3>Serviços Agendados:</h3>
+        <div class="services-list">
+          <% @services.each do |service| %>
+            <div class="service-item">
+              <span class="service-name"><%= service.name %></span>
+              <span class="service-price"><%= number_to_currency(service.price) %></span>
+            </div>
+          <% end %>
+        </div>
+        
+        <div class="total">
+          <div>Total do Agendamento</div>
+          <div class="total-amount"><%= number_to_currency(@appointment.total_price) %></div>
+        </div>
+        
+        <% if @appointment.notes.present? %>
+          <h4>Observações:</h4>
+          <p><em><%= @appointment.notes %></em></p>
+        <% end %>
+        
+        <p><strong>Importante:</strong></p>
+        <ul>
+          <li>Chegue com 10 minutos de antecedência</li>
+          <li>Traga um documento com foto</li>
+          <li>Cancelamentos devem ser feitos com pelo menos 2 horas de antecedência</li>
+        </ul>
+        
+        <p>Estamos ansiosos para atendê-lo!</p>
+      </div>
+      
+      <div class="footer">
+        <div class="contact-info">
+          <div class="contact-item">📞 (11) 99999-9999</div>
+          <div class="contact-item">📧 contato@barbershoppro.com</div>
+          <div class="contact-item">📍 Rua das Flores, 123 - São Paulo</div>
+        </div>
+        
+        <p>
+          <strong>Horários de Funcionamento:</strong><br>
+          Segunda à Sexta: 8h às 18h | Sábado: 8h às 16h | Domingo: Fechado
+        </p>
+        
+        <p><small>&copy; 2025 BarberShop Pro. Todos os direitos reservados.</small></p>
+      </div>
+    </div>
+  </body>
+</html>

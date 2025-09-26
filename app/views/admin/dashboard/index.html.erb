@@ -1,0 +1,342 @@
+<div class="container-fluid py-4">
+  <div class="row">
+    <div class="col-lg-12">
+      <!-- Dashboard Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h1 class="display-6 fw-bold">Dashboard <span class="text-warning">Admin</span></h1>
+          <p class="text-muted mb-0">Visão geral da barbearia</p>
+        </div>
+        <div class="dashboard-date">
+          <i class="fas fa-calendar-alt me-2 text-warning"></i>
+          <%= Date.current.strftime("%d/%m/%Y") %>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-3">
+          <div class="stats-card bg-gradient-primary text-white h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="stats-info">
+                  <div class="stats-number h3 fw-bold mb-1">
+                    <%= @today_appointments.count %>
+                  </div>
+                  <div class="stats-label opacity-75">
+                    Agendamentos Hoje
+                  </div>
+                </div>
+                <div class="stats-icon">
+                  <i class="fas fa-calendar-day fa-2x"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-3">
+          <div class="stats-card bg-gradient-warning text-white h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="stats-info">
+                  <div class="stats-number h3 fw-bold mb-1">
+                    <%= @pending_appointments %>
+                  </div>
+                  <div class="stats-label opacity-75">
+                    Pendentes
+                  </div>
+                </div>
+                <div class="stats-icon">
+                  <i class="fas fa-clock fa-2x"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-3">
+          <div class="stats-card bg-gradient-success text-white h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="stats-info">
+                  <div class="stats-number h3 fw-bold mb-1">
+                    <%= number_to_currency(@today_revenue, precision: 0) %>
+                  </div>
+                  <div class="stats-label opacity-75">
+                    Receita Hoje
+                  </div>
+                </div>
+                <div class="stats-icon">
+                  <i class="fas fa-dollar-sign fa-2x"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-3">
+          <div class="stats-card bg-gradient-info text-white h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="stats-info">
+                  <div class="stats-number h3 fw-bold mb-1">
+                    <%= number_to_currency(@this_month_revenue, precision: 0) %>
+                  </div>
+                  <div class="stats-label opacity-75">
+                    Receita Mês
+                  </div>
+                </div>
+                <div class="stats-icon">
+                  <i class="fas fa-chart-line fa-2x"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- Today's Appointments -->
+        <div class="col-lg-8 mb-4">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white border-bottom py-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold">
+                  <i class="fas fa-calendar-day me-2 text-primary"></i>
+                  Agendamentos de Hoje
+                </h5>
+                <%= link_to admin_appointments_path(date: Date.current), 
+                    class: "btn btn-sm btn-outline-primary" do %>
+                  <i class="fas fa-eye me-1"></i>
+                  Ver Todos
+                <% end %>
+              </div>
+            </div>
+            <div class="card-body">
+              <% if @today_appointments.any? %>
+                <div class="appointments-timeline">
+                  <% @today_appointments.each do |appointment| %>
+                    <div class="appointment-item mb-3 p-3 border rounded-3 position-relative">
+                      <div class="appointment-time position-absolute top-0 start-0 bg-<%= appointment.status_color %> text-white px-2 py-1 rounded-bottom">
+                        <%= appointment.scheduled_at.strftime("%H:%M") %>
+                      </div>
+                      <div class="row align-items-center">
+                        <div class="col-md-4">
+                          <div class="client-info d-flex align-items-center">
+                            <div class="avatar bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center me-3" 
+                                 style="width: 40px; height: 40px;">
+                              <%= appointment.user.initials %>
+                            </div>
+                            <div>
+                              <div class="fw-bold"><%= appointment.user.full_name %></div>
+                              <small class="text-muted"><%= appointment.user.phone %></small>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-3">
+                          <div class="barber-info">
+                            <small class="text-muted d-block">Barbeiro:</small>
+                            <span class="fw-bold"><%= appointment.barber.full_name %></span>
+                          </div>
+                        </div>
+                        <div class="col-md-3">
+                          <div class="services-info">
+                            <% appointment.services.each do |service| %>
+                              <span class="badge bg-light text-dark me-1 mb-1">
+                                <%= service.name %>
+                              </span>
+                            <% end %>
+                          </div>
+                        </div>
+                        <div class="col-md-2 text-end">
+                          <div class="appointment-actions">
+                            <% if appointment.pending? %>
+                              <%= link_to confirm_admin_appointment_path(appointment), 
+                                  method: :patch,
+                                  class: "btn btn-sm btn-success me-1",
+                                  title: "Confirmar" do %>
+                                <i class="fas fa-check"></i>
+                              <% end %>
+                            <% end %>
+                            <%= link_to admin_appointment_path(appointment), 
+                                class: "btn btn-sm btn-outline-primary",
+                                title: "Ver detalhes" do %>
+                              <i class="fas fa-eye"></i>
+                            <% end %>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  <% end %>
+                </div>
+              <% else %>
+                <div class="text-center py-5">
+                  <i class="fas fa-calendar-times fa-4x text-muted mb-3"></i>
+                  <h5 class="text-muted">Nenhum agendamento para hoje</h5>
+                  <p class="text-muted">Que tal aproveitar para organizar a agenda de amanhã?</p>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="col-lg-4 mb-4">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white border-bottom py-3">
+              <h5 class="mb-0 fw-bold">
+                <i class="fas fa-history me-2 text-info"></i>
+                Atividade Recente
+              </h5>
+            </div>
+            <div class="card-body">
+              <div class="activity-feed">
+                <% @recent_appointments.each do |appointment| %>
+                  <div class="activity-item mb-3 pb-3 border-bottom">
+                    <div class="d-flex">
+                      <div class="activity-icon me-3">
+                        <div class="avatar-sm bg-<%= appointment.status_color %> text-white rounded-circle d-flex align-items-center justify-content-center">
+                          <i class="fas fa-calendar-alt"></i>
+                        </div>
+                      </div>
+                      <div class="activity-content">
+                        <div class="fw-bold mb-1">
+                          <%= appointment.user.full_name %>
+                        </div>
+                        <small class="text-muted d-block mb-1">
+                          <%= appointment.services.pluck(:name).join(', ') %>
+                        </small>
+                        <small class="text-muted">
+                          <i class="fas fa-clock me-1"></i>
+                          <%= time_ago_in_words(appointment.created_at) %> atrás
+                        </small>
+                      </div>
+                    </div>
+                  </div>
+                <% end %>
+              </div>
+              
+              <div class="text-center mt-3">
+                <%= link_to admin_appointments_path, 
+                    class: "btn btn-sm btn-outline-info" do %>
+                  <i class="fas fa-list me-1"></i>
+                  Ver Todos
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.stats-card {
+  border-radius: 15px;
+  border: none;
+  transition: transform 0.3s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+.stats-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  transform: translate(30px, -30px);
+}
+
+.stats-card:hover {
+  transform: translateY(-5px);
+}
+
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+}
+
+.bg-gradient-warning {
+  background: linear-gradient(135deg, #ffc107 0%, #e6ac00 100%);
+}
+
+.bg-gradient-success {
+  background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+}
+
+.bg-gradient-info {
+  background: linear-gradient(135deg, #17a2b8 0%, #117a8b 100%);
+}
+
+.stats-number {
+  font-size: 2rem;
+}
+
+.stats-icon {
+  opacity: 0.7;
+}
+
+.appointment-item {
+  background: #fafafa;
+  border: 1px solid #e9ecef !important;
+  transition: all 0.3s ease;
+  padding-top: 2rem !important;
+}
+
+.appointment-item:hover {
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.appointment-time {
+  font-size: 0.75rem;
+  font-weight: bold;
+  border-radius: 0 0 8px 8px !important;
+}
+
+.avatar {
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.avatar-sm {
+  width: 30px;
+  height: 30px;
+  font-size: 0.7rem;
+}
+
+.activity-feed .activity-item:last-child {
+  border-bottom: none !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.dashboard-date {
+  background: rgba(255, 193, 7, 0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .appointment-item .row {
+    text-align: center;
+  }
+  
+  .appointment-item .col-md-2,
+  .appointment-item .col-md-3,
+  .appointment-item .col-md-4 {
+    margin-bottom: 1rem;
+  }
+  
+  .appointment-actions {
+    text-align: center !important;
+  }
+}
+</style>

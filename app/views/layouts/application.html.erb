@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>BarberShop Pro - Sua Barbearia de Confiança</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag 'application', 'data-turbo-track': 'reload' %>
+    <%= javascript_pack_tag 'application', 'data-turbo-track': 'reload' %>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <div class="container">
+        <%= link_to root_path, class: "navbar-brand fw-bold" do %>
+          <i class="fas fa-cut me-2 text-warning"></i>
+          BarberShop Pro
+        <% end %>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <%= link_to "Início", root_path, class: "nav-link #{'active' if current_page?(root_path)}" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "Serviços", services_path, class: "nav-link #{'active' if current_page?(services_path)}" %>
+            </li>
+            <% if user_signed_in? %>
+              <li class="nav-item">
+                <%= link_to "Meus Agendamentos", appointments_path, class: "nav-link #{'active' if current_page?(appointments_path)}" %>
+              </li>
+            <% end %>
+          </ul>
+
+          <ul class="navbar-nav">
+            <% if user_signed_in? %>
+              <% if current_user.admin_or_barber? %>
+                <li class="nav-item">
+                  <%= link_to admin_root_path, class: "nav-link" do %>
+                    <i class="fas fa-tachometer-alt me-1"></i>
+                    Admin
+                  <% end %>
+                </li>
+              <% end %>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                  <div class="avatar-sm d-inline-flex align-items-center justify-content-center bg-warning text-dark rounded-circle me-1">
+                    <%= current_user.initials %>
+                  </div>
+                  <%= current_user.first_name %>
+                </a>
+                <ul class="dropdown-menu">
+                  <li><%= link_to "Perfil", edit_user_registration_path, class: "dropdown-item" %></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><%= link_to "Sair", destroy_user_session_path, method: :delete, class: "dropdown-item" %></li>
+                </ul>
+              </li>
+            <% else %>
+              <li class="nav-item">
+                <%= link_to "Entrar", new_user_session_path, class: "nav-link" %>
+              </li>
+              <li class="nav-item">
+                <%= link_to "Cadastrar", new_user_registration_path, class: "btn btn-outline-warning ms-2" %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="mt-5 pt-4">
+      <% if notice %>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+          <%= notice %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      <% end %>
+
+      <% if alert %>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          <%= alert %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+
+    <footer class="bg-dark text-light py-5 mt-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 mb-4">
+            <h5 class="text-warning mb-3">
+              <i class="fas fa-cut me-2"></i>
+              BarberShop Pro
+            </h5>
+            <p class="text-light opacity-75">
+              Sua barbearia de confiança com os melhores profissionais da cidade.
+              Cortes modernos, barba bem feita e atendimento excepcional.
+            </p>
+          </div>
+          <div class="col-lg-4 mb-4">
+            <h6 class="text-warning mb-3">Horários de Funcionamento</h6>
+            <ul class="list-unstyled text-light opacity-75">
+              <li class="mb-2">
+                <i class="fas fa-clock me-2"></i>
+                Segunda à Sexta: 8h às 18h
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-clock me-2"></i>
+                Sábado: 8h às 16h
+              </li>
+              <li>
+                <i class="fas fa-clock me-2"></i>
+                Domingo: Fechado
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4 mb-4">
+            <h6 class="text-warning mb-3">Contato</h6>
+            <ul class="list-unstyled text-light opacity-75">
+              <li class="mb-2">
+                <i class="fas fa-phone me-2"></i>
+                (11) 99999-9999
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-envelope me-2"></i>
+                contato@barbershoppro.com
+              </li>
+              <li>
+                <i class="fas fa-map-marker-alt me-2"></i>
+                Rua das Flores, 123 - São Paulo
+              </li>
+            </ul>
+          </div>
+        </div>
+        <hr class="my-4 opacity-25">
+        <div class="text-center text-light opacity-50">
+          <p>&copy; 2025 BarberShop Pro. Todos os direitos reservados.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,160 @@
+<div class="container py-5">
+  <div class="row">
+    <div class="col-lg-12">
+      <!-- Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h1 class="display-5 fw-bold">Meus <span class="text-warning">Agendamentos</span></h1>
+          <p class="text-muted">Gerencie seus horários agendados</p>
+        </div>
+        <%= link_to new_appointment_path, class: "btn btn-warning" do %>
+          <i class="fas fa-plus me-2"></i>
+          Novo Agendamento
+        <% end %>
+      </div>
+
+      <!-- Upcoming Appointments -->
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white border-bottom-0 py-3">
+          <h5 class="mb-0 fw-bold">
+            <i class="fas fa-clock me-2 text-warning"></i>
+            Próximos Agendamentos
+          </h5>
+        </div>
+        <div class="card-body">
+          <% if @upcoming_appointments.any? %>
+            <div class="row">
+              <% @upcoming_appointments.each do |appointment| %>
+                <div class="col-lg-6 mb-3">
+                  <div class="appointment-card border rounded-3 p-3">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                      <div>
+                        <h6 class="fw-bold mb-1">
+                          <%= appointment.scheduled_at.strftime("%d/%m/%Y às %H:%M") %>
+                        </h6>
+                        <p class="text-muted mb-1">
+                          <i class="fas fa-user me-1"></i>
+                          <%= appointment.barber.full_name %>
+                        </p>
+                      </div>
+                      <span class="badge bg-<%= appointment.status_color %>">
+                        <%= t("appointment_statuses.#{appointment.status}") %>
+                      </span>
+                    </div>
+                    
+                    <div class="services mb-2">
+                      <% appointment.services.each do |service| %>
+                        <span class="badge bg-light text-dark me-1">
+                          <%= service.name %>
+                        </span>
+                      <% end %>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="fw-bold text-warning">
+                        <%= number_to_currency(appointment.total_price) %>
+                      </span>
+                      <div>
+                        <%= link_to appointment, class: "btn btn-sm btn-outline-primary me-2" do %>
+                          <i class="fas fa-eye"></i>
+                        <% end %>
+                        <% if appointment.can_be_cancelled? %>
+                          <%= link_to cancel_appointment_path(appointment), 
+                                      method: :patch, 
+                                      class: "btn btn-sm btn-outline-danger",
+                                      confirm: "Tem certeza que deseja cancelar?" do %>
+                            <i class="fas fa-times"></i>
+                          <% end %>
+                        <% end %>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          <% else %>
+            <div class="text-center py-5">
+              <i class="fas fa-calendar-times fa-4x text-muted mb-3"></i>
+              <h5 class="text-muted">Nenhum agendamento próximo</h5>
+              <p class="text-muted">Que tal agendar um novo horário?</p>
+              <%= link_to new_appointment_path, class: "btn btn-warning" do %>
+                <i class="fas fa-plus me-2"></i>
+                Agendar Horário
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Past Appointments -->
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-bottom-0 py-3">
+          <h5 class="mb-0 fw-bold">
+            <i class="fas fa-history me-2 text-muted"></i>
+            Histórico de Agendamentos
+          </h5>
+        </div>
+        <div class="card-body">
+          <% if @past_appointments.any? %>
+            <div class="table-responsive">
+              <table class="table table-borderless">
+                <thead>
+                  <tr class="text-muted">
+                    <th>Data/Hora</th>
+                    <th>Barbeiro</th>
+                    <th>Serviços</th>
+                    <th>Status</th>
+                    <th>Valor</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% @past_appointments.each do |appointment| %>
+                    <tr>
+                      <td class="fw-bold">
+                        <%= appointment.scheduled_at.strftime("%d/%m/%Y<br>%H:%M").html_safe %>
+                      </td>
+                      <td>
+                        <div class="d-flex align-items-center">
+                          <div class="avatar-sm bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center me-2">
+                            <%= appointment.barber.initials %>
+                          </div>
+                          <%= appointment.barber.full_name %>
+                        </div>
+                      </td>
+                      <td>
+                        <% appointment.services.each do |service| %>
+                          <small class="badge bg-light text-dark me-1">
+                            <%= service.name %>
+                          </small>
+                        <% end %>
+                      </td>
+                      <td>
+                        <span class="badge bg-<%= appointment.status_color %>">
+                          <%= t("appointment_statuses.#{appointment.status}") %>
+                        </span>
+                      </td>
+                      <td class="fw-bold">
+                        <%= number_to_currency(appointment.total_price) %>
+                      </td>
+                      <td>
+                        <%= link_to appointment, class: "btn btn-sm btn-outline-primary" do %>
+                          <i class="fas fa-eye"></i>
+                        <% end %>
+                      </td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+          <% else %>
+            <div class="text-center py-4">
+              <i class="fas fa-history fa-3x text-muted mb-3"></i>
+              <h6 class="text-muted">Nenhum histórico ainda</h6>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

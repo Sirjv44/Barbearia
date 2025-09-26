@@ -1,0 +1,150 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-lg">
+        <div class="card-header bg-dark text-white text-center py-4">
+          <h2 class="mb-0 fw-bold">
+            <i class="fas fa-calendar-plus me-2"></i>
+            Novo Agendamento
+          </h2>
+          <p class="mb-0 opacity-75">Agende seu horário com nossos profissionais</p>
+        </div>
+        
+        <div class="card-body p-5">
+          <%= form_with model: @appointment, local: true, class: "appointment-form" do |form| %>
+            <% if @appointment.errors.any? %>
+              <div class="alert alert-danger mb-4">
+                <h6 class="fw-bold mb-2">
+                  <i class="fas fa-exclamation-triangle me-2"></i>
+                  Erro ao agendar
+                </h6>
+                <ul class="mb-0">
+                  <% @appointment.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <%= form.label :barber_id, "Barbeiro", class: "form-label" %>
+                <%= form.select :barber_id, 
+                    options_from_collection_for_select(@barbers, :id, :full_name, @appointment.barber_id),
+                    { prompt: 'Selecione um barbeiro' }, 
+                    { class: "form-select", required: true } %>
+              </div>
+              
+              <div class="col-md-6 mb-4">
+                <%= form.label :scheduled_at, "Data e Hora", class: "form-label" %>
+                <%= form.datetime_local_field :scheduled_at, 
+                    class: "form-control", 
+                    required: true,
+                    min: Time.current.strftime("%Y-%m-%dT%H:%M") %>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Serviços</label>
+              <div class="services-grid">
+                <% @services.each do |service| %>
+                  <div class="service-option">
+                    <input type="checkbox" 
+                           name="appointment[service_ids][]" 
+                           value="<%= service.id %>"
+                           id="service_<%= service.id %>"
+                           class="service-checkbox">
+                    <label for="service_<%= service.id %>" class="service-label">
+                      <div class="service-card">
+                        <div class="service-header">
+                          <h6 class="fw-bold mb-1"><%= service.name %></h6>
+                          <span class="price text-warning fw-bold"><%= service.formatted_price %></span>
+                        </div>
+                        <p class="service-description text-muted mb-2"><%= service.description %></p>
+                        <div class="service-duration">
+                          <i class="fas fa-clock me-1"></i>
+                          <small><%= service.formatted_duration %></small>
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <%= form.label :notes, "Observações", class: "form-label" %>
+              <%= form.text_area :notes, 
+                  class: "form-control", 
+                  rows: 3, 
+                  placeholder: "Alguma observação especial?" %>
+            </div>
+
+            <div class="text-center">
+              <%= form.submit "Agendar Horário", 
+                  class: "btn btn-warning btn-lg px-5 me-3" %>
+              <%= link_to "Cancelar", 
+                  appointments_path, 
+                  class: "btn btn-outline-secondary btn-lg" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.service-option {
+  position: relative;
+}
+
+.service-checkbox {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.service-label {
+  cursor: pointer;
+  display: block;
+}
+
+.service-card {
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  padding: 1.5rem;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.service-checkbox:checked + .service-label .service-card {
+  border-color: #ffc107;
+  background: rgba(255, 193, 7, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+}
+
+.service-header {
+  display: flex;
+  justify-content: between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.service-description {
+  font-size: 0.9rem;
+}
+
+.service-duration {
+  color: #6c757d;
+  font-size: 0.85rem;
+}
+</style>
