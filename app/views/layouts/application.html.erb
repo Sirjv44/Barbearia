@@ -1,153 +1,398 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
   <head>
-    <title>BarberShop Pro - Sua Barbearia de Confiança</title>
+    <title>BarberShop Pro - Barbearia Premium de São Paulo</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="A melhor barbearia premium de São Paulo. Cortes modernos, barba impecável e atendimento de luxo. Agende online seu horário.">
+    <meta name="keywords" content="barbearia premium, corte masculino, barba, São Paulo, agendamento online, barbeiro profissional">
+    
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= stylesheet_link_tag 'application', 'data-turbo-track': 'reload' %>
-    <%= javascript_pack_tag 'application', 'data-turbo-track': 'reload' %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload" %>
     
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✂️</text></svg>">
+    
+    <!-- Meta Tags for Social Media -->
+    <meta property="og:title" content="BarberShop Pro - Barbearia Premium">
+    <meta property="og:description" content="A melhor barbearia premium de São Paulo">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
   </head>
 
   <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
-      <div class="container">
-        <%= link_to root_path, class: "navbar-brand fw-bold" do %>
-          <i class="fas fa-cut me-2 text-warning"></i>
-          BarberShop Pro
-        <% end %>
+    <!-- Professional Header -->
+    <header class="main-header" id="mainHeader">
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <%= link_to root_path, class: "navbar-brand" do %>
+            <i class="fas fa-cut"></i>
+            BarberShop Pro
+          <% end %>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-          <span class="navbar-toggler-icon"></span>
-        </button>
+          <button class="navbar-toggler border-0 p-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon" style="background-image: none; width: 30px; height: 20px; position: relative;">
+              <span style="display: block; width: 100%; height: 3px; background: var(--gold-primary); margin: 4px 0; transition: 0.3s; border-radius: 2px;"></span>
+              <span style="display: block; width: 100%; height: 3px; background: var(--gold-primary); margin: 4px 0; transition: 0.3s; border-radius: 2px;"></span>
+              <span style="display: block; width: 100%; height: 3px; background: var(--gold-primary); margin: 4px 0; transition: 0.3s; border-radius: 2px;"></span>
+            </span>
+          </button>
 
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav me-auto">
-            <li class="nav-item">
-              <%= link_to "Início", root_path, class: "nav-link #{'active' if current_page?(root_path)}" %>
-            </li>
-            <li class="nav-item">
-              <%= link_to "Serviços", services_path, class: "nav-link #{'active' if current_page?(services_path)}" %>
-            </li>
-            <% if user_signed_in? %>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
               <li class="nav-item">
-                <%= link_to "Meus Agendamentos", appointments_path, class: "nav-link #{'active' if current_page?(appointments_path)}" %>
+                <%= link_to "Início", root_path, class: "nav-link #{'active' if current_page?(root_path)}" %>
               </li>
-            <% end %>
-          </ul>
-
-          <ul class="navbar-nav">
-            <% if user_signed_in? %>
-              <% if current_user.admin_or_barber? %>
+              <li class="nav-item">
+                <%= link_to "Serviços", services_path, class: "nav-link #{'active' if current_page?(services_path)}" %>
+              </li>
+              <% if user_signed_in? %>
                 <li class="nav-item">
-                  <%= link_to admin_root_path, class: "nav-link" do %>
-                    <i class="fas fa-tachometer-alt me-1"></i>
-                    Admin
-                  <% end %>
+                  <%= link_to "Meus Agendamentos", appointments_path, class: "nav-link #{'active' if current_page?(appointments_path)}" %>
                 </li>
               <% end %>
-              <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                  <div class="avatar-sm d-inline-flex align-items-center justify-content-center bg-warning text-dark rounded-circle me-1">
-                    <%= current_user.initials %>
-                  </div>
-                  <%= current_user.first_name %>
-                </a>
-                <ul class="dropdown-menu">
-                  <li><%= link_to "Perfil", edit_user_registration_path, class: "dropdown-item" %></li>
-                  <li><hr class="dropdown-divider"></li>
-                  <li><%= link_to "Sair", destroy_user_session_path, method: :delete, class: "dropdown-item" %></li>
-                </ul>
-              </li>
-            <% else %>
-              <li class="nav-item">
-                <%= link_to "Entrar", new_user_session_path, class: "nav-link" %>
-              </li>
-              <li class="nav-item">
-                <%= link_to "Cadastrar", new_user_registration_path, class: "btn btn-outline-warning ms-2" %>
-              </li>
-            <% end %>
-          </ul>
+            </ul>
+
+            <ul class="navbar-nav align-items-center">
+              <% if user_signed_in? %>
+                <% if current_user.admin_or_barber? %>
+                  <li class="nav-item me-3">
+                    <%= link_to admin_root_path, class: "btn btn-outline-gold btn-sm" do %>
+                      <i class="fas fa-tachometer-alt me-2"></i>
+                      Dashboard
+                    <% end %>
+                  </li>
+                <% end %>
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <div class="avatar avatar-sm me-2">
+                      <%= current_user.initials %>
+                    </div>
+                    <span class="d-none d-md-inline"><%= current_user.first_name %></span>
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                      <%= link_to edit_user_registration_path, class: "dropdown-item" do %>
+                        <i class="fas fa-user me-2"></i>
+                        Meu Perfil
+                      <% end %>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                      <%= link_to destroy_user_session_path, method: :delete, class: "dropdown-item text-danger" do %>
+                        <i class="fas fa-sign-out-alt me-2"></i>
+                        Sair
+                      <% end %>
+                    </li>
+                  </ul>
+                </li>
+              <% else %>
+                <li class="nav-item me-3">
+                  <%= link_to "Entrar", new_user_session_path, class: "nav-link" %>
+                </li>
+                <li class="nav-item">
+                  <%= link_to "Cadastrar", new_user_registration_path, class: "btn btn-gold btn-sm" %>
+                </li>
+              <% end %>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Flash Messages -->
+    <% if notice %>
+      <div class="alert alert-dismissible fade show m-0 rounded-0 border-0 position-fixed w-100" role="alert" 
+           style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; box-shadow: var(--shadow-lg); z-index: 1050; top: 120px;">
+        <div class="container">
+          <div class="d-flex align-items-center py-2">
+            <i class="fas fa-check-circle me-3 fa-lg"></i>
+            <div class="flex-grow-1">
+              <strong><%= notice %></strong>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
         </div>
       </div>
-    </nav>
+    <% end %>
 
-    <main class="mt-5 pt-4">
-      <% if notice %>
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-          <%= notice %>
-          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    <% if alert %>
+      <div class="alert alert-dismissible fade show m-0 rounded-0 border-0 position-fixed w-100" role="alert" 
+           style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white; box-shadow: var(--shadow-lg); z-index: 1050; top: 120px;">
+        <div class="container">
+          <div class="d-flex align-items-center py-2">
+            <i class="fas fa-exclamation-triangle me-3 fa-lg"></i>
+            <div class="flex-grow-1">
+              <strong><%= alert %></strong>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
         </div>
-      <% end %>
+      </div>
+    <% end %>
 
-      <% if alert %>
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-          <%= alert %>
-          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-      <% end %>
-
+    <!-- Main Content -->
+    <main class="main-content">
       <%= yield %>
     </main>
 
-    <footer class="bg-dark text-light py-5 mt-5">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-4 mb-4">
-            <h5 class="text-warning mb-3">
-              <i class="fas fa-cut me-2"></i>
-              BarberShop Pro
-            </h5>
-            <p class="text-light opacity-75">
-              Sua barbearia de confiança com os melhores profissionais da cidade.
-              Cortes modernos, barba bem feita e atendimento excepcional.
-            </p>
-          </div>
-          <div class="col-lg-4 mb-4">
-            <h6 class="text-warning mb-3">Horários de Funcionamento</h6>
-            <ul class="list-unstyled text-light opacity-75">
-              <li class="mb-2">
-                <i class="fas fa-clock me-2"></i>
-                Segunda à Sexta: 8h às 18h
-              </li>
-              <li class="mb-2">
-                <i class="fas fa-clock me-2"></i>
-                Sábado: 8h às 16h
-              </li>
-              <li>
-                <i class="fas fa-clock me-2"></i>
-                Domingo: Fechado
-              </li>
-            </ul>
-          </div>
-          <div class="col-lg-4 mb-4">
-            <h6 class="text-warning mb-3">Contato</h6>
-            <ul class="list-unstyled text-light opacity-75">
-              <li class="mb-2">
-                <i class="fas fa-phone me-2"></i>
-                (11) 99999-9999
-              </li>
-              <li class="mb-2">
-                <i class="fas fa-envelope me-2"></i>
-                contato@barbershoppro.com
-              </li>
-              <li>
-                <i class="fas fa-map-marker-alt me-2"></i>
-                Rua das Flores, 123 - São Paulo
-              </li>
-            </ul>
+    <!-- Professional Footer -->
+    <footer class="main-footer">
+      <div class="footer-content">
+        <div class="container">
+          <div class="row">
+            <!-- Brand Section -->
+            <div class="col-lg-4 mb-5">
+              <div class="footer-section">
+                <h5 class="mb-4 d-flex align-items-center">
+                  <i class="fas fa-cut me-3"></i>
+                  BarberShop Pro
+                </h5>
+                <p class="lead mb-4">
+                  A barbearia premium de São Paulo onde tradição encontra modernidade. 
+                  Mais de 5 anos transformando o visual masculino com excelência e estilo.
+                </p>
+                <div class="social-links">
+                  <a href="#" title="Instagram" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                  </a>
+                  <a href="#" title="Facebook" target="_blank">
+                    <i class="fab fa-facebook"></i>
+                  </a>
+                  <a href="https://wa.me/5511999999999" title="WhatsApp" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                  </a>
+                  <a href="#" title="TikTok" target="_blank">
+                    <i class="fab fa-tiktok"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Operating Hours -->
+            <div class="col-lg-3 col-md-6 mb-5">
+              <div class="footer-section">
+                <h6 class="mb-4">Horários de Funcionamento</h6>
+                <div class="schedule-list">
+                  <div class="schedule-item mb-3 p-3 rounded-3" 
+                       style="background: rgba(212, 175, 55, 0.1); border: 2px solid rgba(212, 175, 55, 0.2);">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <i class="fas fa-clock me-2"></i>
+                        <strong>Segunda - Sexta</strong>
+                      </div>
+                      <span class="text-gold fw-bold">08:00 - 18:00</span>
+                    </div>
+                  </div>
+                  <div class="schedule-item mb-3 p-3 rounded-3" 
+                       style="background: rgba(212, 175, 55, 0.1); border: 2px solid rgba(212, 175, 55, 0.2);">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <i class="fas fa-clock me-2"></i>
+                        <strong>Sábado</strong>
+                      </div>
+                      <span class="text-gold fw-bold">08:00 - 16:00</span>
+                    </div>
+                  </div>
+                  <div class="schedule-item p-3 rounded-3" 
+                       style="background: rgba(239, 68, 68, 0.1); border: 2px solid rgba(239, 68, 68, 0.2);">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <i class="fas fa-times me-2" style="color: #ef4444;"></i>
+                        <strong>Domingo</strong>
+                      </div>
+                      <span style="color: #ef4444;" class="fw-bold">Fechado</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="col-lg-2 col-md-6 mb-5">
+              <div class="footer-section">
+                <h6 class="mb-4">Links Rápidos</h6>
+                <ul class="list-unstyled">
+                  <li class="mb-2">
+                    <%= link_to root_path do %>
+                      <i class="fas fa-home"></i>
+                      Início
+                    <% end %>
+                  </li>
+                  <li class="mb-2">
+                    <%= link_to services_path do %>
+                      <i class="fas fa-cut"></i>
+                      Serviços
+                    <% end %>
+                  </li>
+                  <% if user_signed_in? %>
+                    <li class="mb-2">
+                      <%= link_to appointments_path do %>
+                        <i class="fas fa-calendar"></i>
+                        Agendamentos
+                      <% end %>
+                    </li>
+                  <% else %>
+                    <li class="mb-2">
+                      <%= link_to new_user_session_path do %>
+                        <i class="fas fa-sign-in-alt"></i>
+                        Entrar
+                      <% end %>
+                    </li>
+                    <li class="mb-2">
+                      <%= link_to new_user_registration_path do %>
+                        <i class="fas fa-user-plus"></i>
+                        Cadastrar
+                      <% end %>
+                    </li>
+                  <% end %>
+                </ul>
+              </div>
+            </div>
+            
+            <!-- Contact Info -->
+            <div class="col-lg-3 mb-5">
+              <div class="footer-section">
+                <h6 class="mb-4">Contato & Localização</h6>
+                <div class="contact-info">
+                  <div class="contact-item mb-3 p-3 rounded-3" 
+                       style="background: rgba(212, 175, 55, 0.1); border: 2px solid rgba(212, 175, 55, 0.2);">
+                    <a href="tel:+5511999999999" class="text-decoration-none">
+                      <i class="fas fa-phone"></i>
+                      <div>
+                        <div class="fw-bold">(11) 99999-9999</div>
+                        <small class="opacity-75">Ligue ou mande WhatsApp</small>
+                      </div>
+                    </a>
+                  </div>
+                  
+                  <div class="contact-item mb-3 p-3 rounded-3" 
+                       style="background: rgba(212, 175, 55, 0.1); border: 2px solid rgba(212, 175, 55, 0.2);">
+                    <a href="mailto:contato@barbershoppro.com" class="text-decoration-none">
+                      <i class="fas fa-envelope"></i>
+                      <div>
+                        <div class="fw-bold">contato@barbershoppro.com</div>
+                        <small class="opacity-75">E-mail para contato</small>
+                      </div>
+                    </a>
+                  </div>
+                  
+                  <div class="contact-item p-3 rounded-3" 
+                       style="background: rgba(212, 175, 55, 0.1); border: 2px solid rgba(212, 175, 55, 0.2);">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                      <div class="fw-bold">Rua das Flores, 123</div>
+                      <small class="opacity-75">Vila Madalena - São Paulo/SP</small>
+                      <small class="d-block opacity-75">CEP: 05435-000</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <hr class="my-4 opacity-25">
-        <div class="text-center text-light opacity-50">
-          <p>&copy; 2025 BarberShop Pro. Todos os direitos reservados.</p>
+      </div>
+      
+      <div class="footer-bottom">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-md-6">
+              <p class="mb-0">
+                &copy; 2025 BarberShop Pro. Todos os direitos reservados.
+              </p>
+            </div>
+            <div class="col-md-6 text-md-end">
+              <p class="mb-0">
+                Desenvolvido com <i class="fas fa-heart" style="color: #ef4444;"></i> para barbeiros profissionais
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/5511999999999?text=Olá! Gostaria de agendar um horário na BarberShop Pro." 
+       class="whatsapp-float"
+       target="_blank"
+       title="Fale conosco no WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-top" title="Voltar ao topo">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+      // Header scroll effect
+      window.addEventListener('scroll', function() {
+        const header = document.getElementById('mainHeader');
+        if (window.scrollY > 100) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      // Scroll to top button
+      const scrollToTopBtn = document.getElementById('scrollToTop');
+      
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+          scrollToTopBtn.style.display = 'flex';
+        } else {
+          scrollToTopBtn.style.display = 'none';
+        }
+      });
+
+      scrollToTopBtn.addEventListener('click', function() {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+
+      // Auto-hide alerts
+      setTimeout(function() {
+        const alerts = document.querySelectorAll('.alert');
+        alerts.forEach(function(alert) {
+          const bsAlert = new bootstrap.Alert(alert);
+          bsAlert.close();
+        });
+      }, 5000);
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+
+      // Add loading animation to buttons
+      document.querySelectorAll('.btn').forEach(button => {
+        button.addEventListener('click', function() {
+          if (!this.classList.contains('loading')) {
+            this.classList.add('loading');
+            setTimeout(() => {
+              this.classList.remove('loading');
+            }, 2000);
+          }
+        });
+      });
+    </script>
   </body>
 </html>

@@ -8,7 +8,7 @@ gem 'rails', '~> 7.0.4'
 gem 'pg', '~> 1.4'
 gem 'puma', '~> 5.0'
 gem 'sass-rails', '>= 6'
-gem 'webpacker', '~> 5.0'
+#gem 'webpacker', '~> 5.0'
 gem 'turbo-rails'
 gem 'stimulus-rails'
 gem 'jbuilder', '~> 2.7'
@@ -54,7 +54,7 @@ end
 group :development do
   gem 'web-console', '>= 4.1.0'
   gem 'listen', '~> 3.3'
-  gem 'spring'
+  gem 'webrick'
   gem 'annotate'
   gem 'bullet'
 end

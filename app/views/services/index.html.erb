@@ -1,201 +1,278 @@
-<div class="container py-5">
-  <div class="row">
-    <div class="col-lg-12">
-      <!-- Header Section -->
-      <div class="text-center mb-5">
-        <h1 class="display-4 fw-bold mb-3">
-          Nossos <span class="text-warning">Serviços</span>
-        </h1>
-        <p class="lead text-muted">
-          Serviços premium para o homem moderno com qualidade excepcional
-        </p>
+<div class="py-5" style="background: var(--cream); position: relative;">
+  <div class="container">
+    <!-- Header Section -->
+    <div class="text-center mb-5">
+      <div class="section-badge mb-4" style="display: inline-block; background: rgba(212, 175, 55, 0.1); color: var(--gold-primary); padding: 0.75rem 2rem; border-radius: 50px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border: 1px solid rgba(212, 175, 55, 0.3);">
+        <i class="fas fa-scissors me-2"></i>
+        Catálogo Premium
       </div>
+      <h1 class="display-3 fw-bold mb-4">
+        Nossos <span class="text-gold">Serviços</span>
+      </h1>
+      <p class="lead text-muted mb-5 mx-auto" style="max-width: 700px;">
+        Cada serviço é uma experiência única, desenvolvida especialmente para o homem moderno que valoriza qualidade, estilo e excelência em cada detalhe
+      </p>
+      
+      <!-- Service Features -->
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="service-features d-flex justify-content-center gap-4 flex-wrap">
+            <div class="feature-badge d-flex align-items-center px-4 py-2 rounded-pill" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3);">
+              <i class="fas fa-certificate me-2" style="color: #10b981;"></i>
+              <span class="fw-bold" style="color: #10b981;">Profissionais Certificados</span>
+            </div>
+            <div class="feature-badge d-flex align-items-center px-4 py-2 rounded-pill" style="background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3);">
+              <i class="fas fa-gem me-2 text-gold"></i>
+              <span class="fw-bold text-gold">Produtos Premium</span>
+            </div>
+            <div class="feature-badge d-flex align-items-center px-4 py-2 rounded-pill" style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3);">
+              <i class="fas fa-shield-alt me-2" style="color: #3b82f6;"></i>
+              <span class="fw-bold" style="color: #3b82f6;">Ambiente Exclusivo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-      <!-- Services Grid -->
-      <div class="row">
-        <% @services.each do |service| %>
-          <div class="col-lg-4 col-md-6 mb-4">
-            <div class="service-card h-100 bg-white border-0 shadow-hover rounded-4 overflow-hidden">
-              <div class="service-image position-relative">
-                <% if service.image_url.present? %>
-                  <%= image_tag service.image_url, 
-                      alt: service.name,
-                      class: "img-fluid w-100",
-                      style: "height: 200px; object-fit: cover;" %>
-                <% else %>
-                  <div class="service-placeholder d-flex align-items-center justify-content-center bg-light" 
-                       style="height: 200px;">
-                    <i class="fas fa-cut fa-4x text-warning"></i>
+    <!-- Services Grid -->
+    <div class="row">
+      <% @services.each_with_index do |service, index| %>
+        <div class="col-lg-4 col-md-6 mb-5" data-aos="fade-up" data-aos-delay="<%= index * 100 %>">
+          <div class="service-card h-100">
+            <div class="service-image">
+              <% if service.image_url.present? %>
+                <%= image_tag service.image_url, 
+                    alt: service.name,
+                    class: "img-fluid" %>
+              <% else %>
+                <div class="d-flex align-items-center justify-content-center h-100" style="background: linear-gradient(135deg, var(--cream) 0%, #f0f0f0 100%);">
+                  <i class="fas fa-cut fa-4x text-gold"></i>
+                </div>
+              <% end %>
+              <div class="service-overlay">
+                <i class="fas fa-cut"></i>
+              </div>
+              <div class="service-badge">Premium</div>
+            </div>
+            
+            <div class="service-content">
+              <div class="service-header mb-3">
+                <h4 class="service-title mb-2"><%= service.name %></h4>
+                <div class="service-price"><%= service.formatted_price %></div>
+              </div>
+              
+              <p class="service-description mb-4"><%= service.description %></p>
+              
+              <div class="service-details mb-4">
+                <div class="row">
+                  <div class="col-4 text-center">
+                    <div class="detail-item p-3 rounded-3" style="background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.2);">
+                      <i class="fas fa-clock text-gold fa-lg mb-2"></i>
+                      <div class="fw-bold text-gold"><%= service.formatted_duration %></div>
+                      <small class="text-muted">Duração</small>
+                    </div>
                   </div>
-                <% end %>
-                <div class="service-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
-                  <div class="service-icon">
-                    <i class="fas fa-cut fa-3x text-white"></i>
+                  <div class="col-4 text-center">
+                    <div class="detail-item p-3 rounded-3" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2);">
+                      <i class="fas fa-users fa-lg mb-2" style="color: #10b981;"></i>
+                      <div class="fw-bold" style="color: #10b981;"><%= service.appointments.completed.count %></div>
+                      <small class="text-muted">Realizados</small>
+                    </div>
+                  </div>
+                  <div class="col-4 text-center">
+                    <div class="detail-item p-3 rounded-3" style="background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.2);">
+                      <i class="fas fa-star fa-lg mb-2" style="color: #fbbf24;"></i>
+                      <div class="fw-bold" style="color: #fbbf24;">4.9</div>
+                      <small class="text-muted">Avaliação</small>
+                    </div>
                   </div>
                 </div>
               </div>
               
-              <div class="service-content p-4">
-                <div class="service-header mb-3">
-                  <h4 class="service-title fw-bold mb-2"><%= service.name %></h4>
-                  <div class="service-price text-warning fw-bold h5 mb-0">
-                    <%= service.formatted_price %>
-                  </div>
-                </div>
-                
-                <p class="service-description text-muted mb-3">
-                  <%= service.description %>
-                </p>
-                
-                <div class="service-meta mb-4">
-                  <div class="d-flex align-items-center text-muted">
-                    <i class="fas fa-clock me-2"></i>
-                    <span><%= service.formatted_duration %></span>
-                  </div>
-                </div>
-                
-                <div class="service-stats mb-4">
-                  <div class="row text-center">
-                    <div class="col-6">
-                      <div class="stat-item">
-                        <div class="stat-number text-warning fw-bold">
-                          <%= service.appointments.completed.count %>
-                        </div>
-                        <div class="stat-label small text-muted">
-                          Realizados
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-6">
-                      <div class="stat-item">
-                        <div class="stat-number text-success fw-bold">4.9</div>
-                        <div class="stat-label small text-muted">
-                          Avaliação
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                
-                <div class="text-center">
-                  <% if user_signed_in? %>
-                    <%= link_to new_appointment_path(service_id: service.id), 
-                        class: "btn btn-warning w-100" do %>
-                      <i class="fas fa-calendar-alt me-2"></i>
-                      Agendar Serviço
-                    <% end %>
-                  <% else %>
-                    <%= link_to new_user_session_path, 
-                        class: "btn btn-outline-warning w-100" do %>
-                      <i class="fas fa-sign-in-alt me-2"></i>
-                      Entre para Agendar
-                    <% end %>
+              <!-- Service Includes -->
+              <div class="service-includes mb-4">
+                <h6 class="fw-bold mb-3 text-gold">
+                  <i class="fas fa-check-circle me-2"></i>
+                  O que está incluído:
+                </h6>
+                <ul class="list-unstyled">
+                  <li class="mb-2 d-flex align-items-center">
+                    <i class="fas fa-check me-2 text-success"></i>
+                    <small>Produtos premium importados</small>
+                  </li>
+                  <li class="mb-2 d-flex align-items-center">
+                    <i class="fas fa-check me-2 text-success"></i>
+                    <small>Toalha quente e hidratação</small>
+                  </li>
+                  <li class="mb-2 d-flex align-items-center">
+                    <i class="fas fa-check me-2 text-success"></i>
+                    <small>Café premium cortesia</small>
+                  </li>
+                  <li class="d-flex align-items-center">
+                    <i class="fas fa-check me-2 text-success"></i>
+                    <small>Garantia de satisfação</small>
+                  </li>
+                </ul>
+              </div>
+              
+              <div class="text-center">
+                <% if user_signed_in? %>
+                  <%= link_to new_appointment_path(service_id: service.id), 
+                      class: "btn btn-gold w-100 mb-2" do %>
+                    <i class="fas fa-calendar-plus me-2"></i>
+                    Agendar Serviço
                   <% end %>
+                <% else %>
+                  <%= link_to new_user_session_path, 
+                      class: "btn btn-outline-gold w-100 mb-2" do %>
+                    <i class="fas fa-sign-in-alt me-2"></i>
+                    Entre para Agendar
+                  <% end %>
+                <% end %>
+                <small class="text-muted d-block">
+                  <i class="fas fa-info-circle me-1"></i>
+                  Agendamento online seguro
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Service Experience Section -->
+    <div class="row mt-5">
+      <div class="col-lg-12">
+        <div class="experience-card p-5 rounded-4" style="background: var(--gradient-dark); color: white; position: relative; overflow: hidden;">
+          <!-- Background Pattern -->
+          <div class="position-absolute top-0 start-0 w-100 h-100 opacity-10" style="background: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><defs><pattern id=\"grain\" width=\"2\" height=\"2\" patternUnits=\"userSpaceOnUse\"><circle cx=\"1\" cy=\"1\" r=\"0.3\" fill=\"%23d4af37\"/></pattern></defs><rect width=\"100\" height=\"100\" fill=\"url(%23grain)\"/></svg>');"></div>
+          
+          <div class="position-relative">
+            <div class="text-center mb-5">
+              <div class="experience-badge mb-3" style="display: inline-block; background: rgba(212, 175, 55, 0.2); color: var(--gold-light); padding: 0.75rem 2rem; border-radius: 50px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border: 1px solid rgba(212, 175, 55, 0.3);">
+                <i class="fas fa-crown me-2"></i>
+                Experiência Premium
+              </div>
+              <h3 class="display-6 text-gold mb-3">O que Torna Nossos Serviços Únicos</h3>
+              <p class="lead opacity-75 mx-auto" style="max-width: 600px;">Cada detalhe é pensado para proporcionar uma experiência completa de cuidado e bem-estar</p>
+            </div>
+            
+            <div class="row">
+              <div class="col-lg-3 col-md-6 mb-4 text-center">
+                <div class="experience-item p-4 rounded-3" style="background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.2); height: 100%;">
+                  <div class="experience-icon mb-3">
+                    <div class="avatar avatar-xl mx-auto" style="background: var(--gradient-gold);">
+                      <i class="fas fa-hand-sparkles fa-2x"></i>
+                    </div>
+                  </div>
+                  <h6 class="text-gold fw-bold mb-3">Produtos Importados</h6>
+                  <p class="small opacity-75 mb-0">Utilizamos apenas produtos premium importados das melhores marcas mundiais para garantir resultados excepcionais.</p>
+                </div>
+              </div>
+              
+              <div class="col-lg-3 col-md-6 mb-4 text-center">
+                <div class="experience-item p-4 rounded-3" style="background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.2); height: 100%;">
+                  <div class="experience-icon mb-3">
+                    <div class="avatar avatar-xl mx-auto" style="background: var(--gradient-gold);">
+                      <i class="fas fa-user-tie fa-2x"></i>
+                    </div>
+                  </div>
+                  <h6 class="text-gold fw-bold mb-3">Mestres Barbeiros</h6>
+                  <p class="small opacity-75 mb-0">Profissionais certificados com anos de experiência e técnicas modernas, sempre atualizados com as tendências.</p>
+                </div>
+              </div>
+              
+              <div class="col-lg-3 col-md-6 mb-4 text-center">
+                <div class="experience-item p-4 rounded-3" style="background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.2); height: 100%;">
+                  <div class="experience-icon mb-3">
+                    <div class="avatar avatar-xl mx-auto" style="background: var(--gradient-gold);">
+                      <i class="fas fa-coffee fa-2x"></i>
+                    </div>
+                  </div>
+                  <h6 class="text-gold fw-bold mb-3">Experiência Completa</h6>
+                  <p class="small opacity-75 mb-0">Café premium, ambiente relaxante, música selecionada e todos os detalhes pensados para seu conforto.</p>
+                </div>
+              </div>
+              
+              <div class="col-lg-3 col-md-6 mb-4 text-center">
+                <div class="experience-item p-4 rounded-3" style="background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.2); height: 100%;">
+                  <div class="experience-icon mb-3">
+                    <div class="avatar avatar-xl mx-auto" style="background: var(--gradient-gold);">
+                      <i class="fas fa-shield-alt fa-2x"></i>
+                    </div>
+                  </div>
+                  <h6 class="text-gold fw-bold mb-3">Garantia Total</h6>
+                  <p class="small opacity-75 mb-0">Satisfação garantida ou refazemos o serviço sem custo adicional. Sua confiança é nossa prioridade.</p>
                 </div>
               </div>
             </div>
           </div>
-        <% end %>
+        </div>
       </div>
+    </div>
 
-      <!-- CTA Section -->
-      <div class="text-center mt-5">
-        <div class="cta-section bg-dark text-white rounded-4 p-5">
-          <h3 class="fw-bold mb-3">
-            Não encontrou o que procura?
+    <!-- CTA Section -->
+    <div class="text-center mt-5">
+      <div class="cta-card p-5 rounded-4" style="background: var(--gradient-gold); position: relative; overflow: hidden;">
+        <div class="position-relative">
+          <div class="cta-badge mb-4" style="display: inline-block; background: rgba(13, 17, 23, 0.1); color: var(--primary-dark); padding: 0.75rem 2rem; border-radius: 50px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border: 2px solid rgba(13, 17, 23, 0.2);">
+            <i class="fas fa-phone me-2"></i>
+            Precisa de Ajuda?
+          </div>
+          <h3 class="display-6 fw-bold mb-4" style="color: var(--primary-dark);">
+            Não Encontrou o Serviço <span style="color: var(--primary-dark);">Ideal?</span>
           </h3>
-          <p class="lead mb-4 opacity-75">
-            Entre em contato conosco e montaremos um pacote personalizado para você
+          <p class="lead mb-5" style="color: var(--primary-dark); opacity: 0.8; max-width: 600px; margin: 0 auto;">
+            Entre em contato conosco e criaremos um pacote personalizado especialmente para suas necessidades e estilo
           </p>
-          <div class="cta-buttons">
-            <a href="tel:(11)99999-9999" class="btn btn-warning btn-lg me-3 mb-2">
+          <div class="cta-buttons d-flex flex-wrap justify-content-center gap-3">
+            <a href="tel:+5511999999999" class="btn btn-dark-premium btn-lg px-5">
               <i class="fas fa-phone me-2"></i>
               Ligar Agora
             </a>
-            <a href="mailto:contato@barbershoppro.com" class="btn btn-outline-light btn-lg mb-2">
-              <i class="fas fa-envelope me-2"></i>
-              Enviar E-mail
+            <a href="https://wa.me/5511999999999?text=Olá! Gostaria de saber mais sobre os serviços da BarberShop Pro." 
+               class="btn btn-outline-dark btn-lg px-5" target="_blank">
+              <i class="fab fa-whatsapp me-2"></i>
+              WhatsApp
             </a>
+            <a href="mailto:contato@barbershoppro.com" class="btn btn-outline-dark btn-lg px-5">
+              <i class="fas fa-envelope me-2"></i>
+              E-mail
+            </a>
+          </div>
+          
+          <!-- Contact Info -->
+          <div class="contact-info mt-5">
+            <div class="row justify-content-center">
+              <div class="col-md-8">
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <div class="contact-item p-3 rounded-3" style="background: rgba(13, 17, 23, 0.1); border: 1px solid rgba(13, 17, 23, 0.2);">
+                      <i class="fas fa-clock fa-2x mb-2" style="color: var(--primary-dark);"></i>
+                      <div class="fw-bold" style="color: var(--primary-dark);">Seg-Sex: 8h-18h</div>
+                      <small style="color: var(--primary-dark); opacity: 0.7;">Sáb: 8h-16h</small>
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <div class="contact-item p-3 rounded-3" style="background: rgba(13, 17, 23, 0.1); border: 1px solid rgba(13, 17, 23, 0.2);">
+                      <i class="fas fa-map-marker-alt fa-2x mb-2" style="color: var(--primary-dark);"></i>
+                      <div class="fw-bold" style="color: var(--primary-dark);">Vila Madalena</div>
+                      <small style="color: var(--primary-dark); opacity: 0.7;">São Paulo - SP</small>
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <div class="contact-item p-3 rounded-3" style="background: rgba(13, 17, 23, 0.1); border: 1px solid rgba(13, 17, 23, 0.2);">
+                      <i class="fas fa-star fa-2x mb-2" style="color: var(--primary-dark);"></i>
+                      <div class="fw-bold" style="color: var(--primary-dark);">4.9/5 Estrelas</div>
+                      <small style="color: var(--primary-dark); opacity: 0.7;">Google Reviews</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
 </div>
-
-<style>
-.service-card {
-  transition: all 0.3s ease;
-  position: relative;
-}
-
-.service-card:hover {
-  transform: translateY(-5px);
-}
-
-.service-image {
-  overflow: hidden;
-}
-
-.service-overlay {
-  background: rgba(0, 0, 0, 0.7);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.service-card:hover .service-overlay {
-  opacity: 1;
-}
-
-.service-icon {
-  transform: scale(0.8);
-  transition: transform 0.3s ease;
-}
-
-.service-card:hover .service-icon {
-  transform: scale(1);
-}
-
-.service-content {
-  position: relative;
-  z-index: 2;
-}
-
-.service-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-
-.service-title {
-  color: #212529;
-}
-
-.service-stats {
-  border-top: 1px solid #e9ecef;
-  border-bottom: 1px solid #e9ecef;
-  padding: 1rem 0;
-}
-
-.stat-number {
-  font-size: 1.5rem;
-  font-weight: 700;
-}
-
-.cta-section {
-  background: linear-gradient(135deg, #212529 0%, #495057 100%);
-}
-
-@media (max-width: 768px) {
-  .service-header {
-    flex-direction: column;
-    text-align: center;
-  }
-  
-  .cta-buttons .btn {
-    display: block;
-    width: 100%;
-    margin-bottom: 1rem;
-  }
-}
-</style>

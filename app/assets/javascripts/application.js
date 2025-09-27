@@ -1,0 +1,1 @@
+console.log("Rails app JS carregado!");

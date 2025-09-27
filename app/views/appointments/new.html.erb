@@ -1,93 +1,312 @@
-<div class="container py-5">
-  <div class="row justify-content-center">
-    <div class="col-lg-8">
-      <div class="card border-0 shadow-lg">
-        <div class="card-header bg-dark text-white text-center py-4">
-          <h2 class="mb-0 fw-bold">
+<div class="py-5" style="background: var(--cream); min-height: 100vh;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <!-- Header -->
+        <div class="text-center mb-5">
+          <div class="appointment-badge mb-3" style="display: inline-block; background: rgba(212, 175, 55, 0.1); color: var(--gold-primary); padding: 0.75rem 2rem; border-radius: 50px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border: 1px solid rgba(212, 175, 55, 0.3);">
             <i class="fas fa-calendar-plus me-2"></i>
-            Novo Agendamento
-          </h2>
-          <p class="mb-0 opacity-75">Agende seu horário com nossos profissionais</p>
+            Agendamento Online
+          </div>
+          <h1 class="display-5 fw-bold mb-3">
+            Reserve seu <span class="text-gold">Horário</span>
+          </h1>
+          <p class="lead text-muted mx-auto" style="max-width: 600px;">
+            Escolha o barbeiro, serviços e horário ideal para transformar seu visual com nossa equipe de profissionais especializados
+          </p>
         </div>
-        
-        <div class="card-body p-5">
-          <%= form_with model: @appointment, local: true, class: "appointment-form" do |form| %>
-            <% if @appointment.errors.any? %>
-              <div class="alert alert-danger mb-4">
-                <h6 class="fw-bold mb-2">
-                  <i class="fas fa-exclamation-triangle me-2"></i>
-                  Erro ao agendar
-                </h6>
-                <ul class="mb-0">
-                  <% @appointment.errors.full_messages.each do |message| %>
-                    <li><%= message %></li>
-                  <% end %>
-                </ul>
-              </div>
-            <% end %>
 
-            <div class="row">
-              <div class="col-md-6 mb-4">
-                <%= form.label :barber_id, "Barbeiro", class: "form-label" %>
-                <%= form.select :barber_id, 
-                    options_from_collection_for_select(@barbers, :id, :full_name, @appointment.barber_id),
-                    { prompt: 'Selecione um barbeiro' }, 
-                    { class: "form-select", required: true } %>
-              </div>
-              
-              <div class="col-md-6 mb-4">
-                <%= form.label :scheduled_at, "Data e Hora", class: "form-label" %>
-                <%= form.datetime_local_field :scheduled_at, 
-                    class: "form-control", 
-                    required: true,
-                    min: Time.current.strftime("%Y-%m-%dT%H:%M") %>
-              </div>
-            </div>
+        <!-- Main Form Card -->
+        <div class="card shadow-2xl">
+          <div class="card-header text-center">
+            <h3 class="mb-2">
+              <i class="fas fa-scissors me-2"></i>
+              Novo Agendamento
+            </h3>
+            <p class="mb-0 opacity-75">Preencha os dados abaixo para confirmar seu horário</p>
+          </div>
+          
+          <div class="card-body p-5">
+            <%= form_with model: @appointment, local: true, class: "appointment-form" do |form| %>
+              <% if @appointment.errors.any? %>
+                <div class="alert alert-danger mb-5 rounded-4 border-0" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white;">
+                  <div class="d-flex align-items-center mb-3">
+                    <i class="fas fa-exclamation-triangle me-3 fa-2x"></i>
+                    <div>
+                      <h6 class="mb-1 fw-bold">Erro ao processar agendamento</h6>
+                      <small>Por favor, corrija os campos abaixo:</small>
+                    </div>
+                  </div>
+                  <ul class="mb-0 mt-3">
+                    <% @appointment.errors.full_messages.each do |message| %>
+                      <li class="mb-1"><%= message %></li>
+                    <% end %>
+                  </ul>
+                </div>
+              <% end %>
 
-            <div class="mb-4">
-              <label class="form-label">Serviços</label>
-              <div class="services-grid">
-                <% @services.each do |service| %>
-                  <div class="service-option">
-                    <input type="checkbox" 
-                           name="appointment[service_ids][]" 
-                           value="<%= service.id %>"
-                           id="service_<%= service.id %>"
-                           class="service-checkbox">
-                    <label for="service_<%= service.id %>" class="service-label">
-                      <div class="service-card">
-                        <div class="service-header">
-                          <h6 class="fw-bold mb-1"><%= service.name %></h6>
-                          <span class="price text-warning fw-bold"><%= service.formatted_price %></span>
-                        </div>
-                        <p class="service-description text-muted mb-2"><%= service.description %></p>
-                        <div class="service-duration">
-                          <i class="fas fa-clock me-1"></i>
-                          <small><%= service.formatted_duration %></small>
+              <!-- Progress Steps -->
+              <div class="progress-steps mb-5">
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <div class="step-item active">
+                      <div class="step-number">1</div>
+                      <div class="step-content">
+                        <div class="step-title">Barbeiro & Data</div>
+                        <small class="step-subtitle">Escolha seu profissional</small>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <div class="step-item">
+                      <div class="step-number">2</div>
+                      <div class="step-content">
+                        <div class="step-title">Serviços</div>
+                        <small class="step-subtitle">Selecione os serviços</small>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <div class="step-item">
+                      <div class="step-number">3</div>
+                      <div class="step-content">
+                        <div class="step-title">Confirmação</div>
+                        <small class="step-subtitle">Finalize o agendamento</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 1: Barbeiro e Data -->
+              <div class="form-section mb-5 p-4 rounded-4" style="background: rgba(212, 175, 55, 0.05); border: 2px solid rgba(212, 175, 55, 0.1);">
+                <div class="section-header mb-4">
+                  <h5 class="text-gold mb-2 d-flex align-items-center">
+                    <span class="step-badge me-3">1</span>
+                    <i class="fas fa-user-tie me-2"></i>
+                    Escolha o Barbeiro e Data
+                  </h5>
+                  <p class="text-muted mb-0">Selecione seu barbeiro preferido e o melhor horário para você</p>
+                </div>
+                
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                    <%= form.label :barber_id, class: "form-label" do %>
+                      <i class="fas fa-user-tie me-2 text-gold"></i>
+                      Barbeiro Preferido
+                    <% end %>
+                    <%= form.select :barber_id, 
+                        options_from_collection_for_select(@barbers, :id, :full_name, @appointment.barber_id),
+                        { prompt: 'Selecione um barbeiro' }, 
+                        { class: "form-select form-select-lg", required: true } %>
+                    <div class="form-text mt-2">
+                      <i class="fas fa-info-circle me-1 text-gold"></i>
+                      Todos nossos barbeiros são certificados e experientes
+                    </div>
+                  </div>
+                  
+                  <div class="col-md-6 mb-4">
+                    <%= form.label :scheduled_at, class: "form-label" do %>
+                      <i class="fas fa-calendar-alt me-2 text-gold"></i>
+                      Data e Horário
+                    <% end %>
+                    <%= form.datetime_local_field :scheduled_at, 
+                        class: "form-control form-control-lg", 
+                        required: true,
+                        min: Time.current.strftime("%Y-%m-%dT%H:%M") %>
+                    <div class="form-text mt-2">
+                      <i class="fas fa-clock me-1 text-gold"></i>
+                      <strong>Funcionamento:</strong> Seg-Sex 8h-18h, Sáb 8h-16h
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Barber Info Cards -->
+                <div class="barber-showcase mt-4">
+                  <h6 class="text-gold mb-3">
+                    <i class="fas fa-users me-2"></i>
+                    Conheça Nossa Equipe
+                  </h6>
+                  <div class="row">
+                    <% @barbers.each do |barber| %>
+                      <div class="col-md-6 mb-3">
+                        <div class="barber-card p-3 rounded-3" style="background: white; border: 1px solid rgba(212, 175, 55, 0.2);">
+                          <div class="d-flex align-items-center">
+                            <div class="avatar avatar-lg me-3">
+                              <%= barber.initials %>
+                            </div>
+                            <div>
+                              <h6 class="fw-bold mb-1"><%= barber.full_name %></h6>
+                              <small class="text-muted">Barbeiro Profissional</small>
+                              <div class="mt-1">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <small class="text-muted ms-1">4.9/5</small>
+                              </div>
+                            </div>
+                          </div>
                         </div>
                       </div>
-                    </label>
+                    <% end %>
                   </div>
-                <% end %>
+                </div>
               </div>
-            </div>
 
-            <div class="mb-4">
-              <%= form.label :notes, "Observações", class: "form-label" %>
-              <%= form.text_area :notes, 
-                  class: "form-control", 
-                  rows: 3, 
-                  placeholder: "Alguma observação especial?" %>
-            </div>
+              <!-- Step 2: Serviços -->
+              <div class="form-section mb-5 p-4 rounded-4" style="background: rgba(212, 175, 55, 0.05); border: 2px solid rgba(212, 175, 55, 0.1);">
+                <div class="section-header mb-4">
+                  <h5 class="text-gold mb-2 d-flex align-items-center">
+                    <span class="step-badge me-3">2</span>
+                    <i class="fas fa-cut me-2"></i>
+                    Selecione os Serviços
+                  </h5>
+                  <p class="text-muted mb-0">Escolha um ou mais serviços para seu atendimento personalizado</p>
+                </div>
+                
+                <div class="services-grid">
+                  <div class="row">
+                    <% @services.each do |service| %>
+                      <div class="col-lg-6 mb-4">
+                        <div class="service-option">
+                          <input type="checkbox" 
+                                 name="appointment[service_ids][]" 
+                                 value="<%= service.id %>"
+                                 id="service_<%= service.id %>"
+                                 class="service-checkbox d-none"
+                                 data-price="<%= service.price %>"
+                                 data-duration="<%= service.duration %>"
+                                 data-name="<%= service.name %>">
+                          <label for="service_<%= service.id %>" class="service-label w-100">
+                            <div class="service-card-selection h-100 p-4 rounded-4" style="background: white; border: 2px solid #e9ecef; transition: all 0.3s ease; cursor: pointer;">
+                              <div class="service-header d-flex justify-content-between align-items-start mb-3">
+                                <h6 class="fw-bold mb-0 flex-grow-1"><%= service.name %></h6>
+                                <div class="service-price-badge ms-3 px-3 py-1 rounded-pill" style="background: var(--gradient-gold); color: var(--primary-dark); font-weight: 700; font-size: 0.9rem;">
+                                  <%= service.formatted_price %>
+                                </div>
+                              </div>
+                              
+                              <p class="service-description text-muted mb-3 small"><%= service.description %></p>
+                              
+                              <div class="service-meta d-flex justify-content-between align-items-center">
+                                <div class="service-duration d-flex align-items-center text-muted">
+                                  <i class="fas fa-clock me-2 text-gold"></i>
+                                  <span class="fw-bold"><%= service.formatted_duration %></span>
+                                </div>
+                                <div class="service-check">
+                                  <i class="fas fa-check-circle fa-lg" style="color: #10b981; opacity: 0; transition: opacity 0.3s ease;"></i>
+                                </div>
+                              </div>
+                            </div>
+                          </label>
+                        </div>
+                      </div>
+                    <% end %>
+                  </div>
+                </div>
+                
+                <!-- Services Summary -->
+                <div class="services-summary mt-4 p-4 rounded-4" style="background: white; border: 2px solid rgba(212, 175, 55, 0.2); display: none;">
+                  <h6 class="text-gold mb-3 d-flex align-items-center">
+                    <i class="fas fa-list-check me-2"></i>
+                    Resumo dos Serviços Selecionados
+                  </h6>
+                  <div class="services-list mb-3"></div>
+                  <div class="summary-totals p-3 rounded-3" style="background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.2);">
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="total-item text-center">
+                          <div class="total-label text-muted small">Valor Total</div>
+                          <div class="total-price text-gold fw-bold h4 mb-0"></div>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="total-item text-center">
+                          <div class="total-label text-muted small">Duração Total</div>
+                          <div class="total-duration text-gold fw-bold h4 mb-0"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-            <div class="text-center">
-              <%= form.submit "Agendar Horário", 
-                  class: "btn btn-warning btn-lg px-5 me-3" %>
-              <%= link_to "Cancelar", 
-                  appointments_path, 
-                  class: "btn btn-outline-secondary btn-lg" %>
+              <!-- Step 3: Observações -->
+              <div class="form-section mb-5 p-4 rounded-4" style="background: rgba(212, 175, 55, 0.05); border: 2px solid rgba(212, 175, 55, 0.1);">
+                <div class="section-header mb-4">
+                  <h5 class="text-gold mb-2 d-flex align-items-center">
+                    <span class="step-badge me-3">3</span>
+                    <i class="fas fa-sticky-note me-2"></i>
+                    Observações Especiais
+                  </h5>
+                  <p class="text-muted mb-0">Alguma preferência ou observação que gostaria de compartilhar?</p>
+                </div>
+                
+                <%= form.label :notes, class: "form-label" do %>
+                  <i class="fas fa-comment-dots me-2 text-gold"></i>
+                  Observações (Opcional)
+                <% end %>
+                <%= form.text_area :notes, 
+                    class: "form-control form-control-lg", 
+                    rows: 4, 
+                    placeholder: "Ex: Prefiro corte mais curto nas laterais, tenho alergia a algum produto específico, gostaria de um estilo mais moderno..." %>
+                <div class="form-text mt-2">
+                  <i class="fas fa-lightbulb me-1 text-gold"></i>
+                  Suas observações nos ajudam a oferecer um atendimento ainda mais personalizado
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="text-center">
+                <div class="action-buttons">
+                  <%= form.submit "Confirmar Agendamento", 
+                      class: "btn btn-gold btn-lg px-5 me-3 mb-3" %>
+                  <%= link_to "Cancelar", 
+                      appointments_path, 
+                      class: "btn btn-outline-secondary btn-lg px-4 mb-3" %>
+                </div>
+                <div class="security-info mt-4">
+                  <small class="text-muted d-flex align-items-center justify-content-center">
+                    <i class="fas fa-shield-check me-2 text-success"></i>
+                    Agendamento 100% seguro com confirmação automática por e-mail
+                  </small>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+        
+        <!-- Info Cards -->
+        <div class="row mt-5">
+          <div class="col-md-4 mb-4">
+            <div class="info-card text-center p-4 rounded-4 h-100" style="background: white; border: 1px solid rgba(212, 175, 55, 0.2); box-shadow: var(--shadow-md);">
+              <div class="info-icon mb-3">
+                <i class="fas fa-shield-check fa-3x text-success"></i>
+              </div>
+              <h6 class="fw-bold mb-2">Agendamento Seguro</h6>
+              <p class="text-muted small mb-0">Confirmação automática por e-mail e SMS com todos os detalhes do seu agendamento</p>
             </div>
-          <% end %>
+          </div>
+          <div class="col-md-4 mb-4">
+            <div class="info-card text-center p-4 rounded-4 h-100" style="background: white; border: 1px solid rgba(212, 175, 55, 0.2); box-shadow: var(--shadow-md);">
+              <div class="info-icon mb-3">
+                <i class="fas fa-clock fa-3x text-gold"></i>
+              </div>
+              <h6 class="fw-bold mb-2">Pontualidade Garantida</h6>
+              <p class="text-muted small mb-0">Chegue 10 minutos antes do horário para aproveitarmos todo o tempo do seu atendimento</p>
+            </div>
+          </div>
+          <div class="col-md-4 mb-4">
+            <div class="info-card text-center p-4 rounded-4 h-100" style="background: white; border: 1px solid rgba(212, 175, 55, 0.2); box-shadow: var(--shadow-md);">
+              <div class="info-icon mb-3">
+                <i class="fas fa-undo fa-3x" style="color: #3b82f6;"></i>
+              </div>
+              <h6 class="fw-bold mb-2">Cancelamento Flexível</h6>
+              <p class="text-muted small mb-0">Cancele ou reagende até 2 horas antes do horário sem nenhum custo adicional</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -95,56 +314,206 @@
 </div>
 
 <style>
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: var(--gradient-gold);
+  color: var(--primary-dark);
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 1.1rem;
 }
 
-.service-option {
-  position: relative;
-}
-
-.service-checkbox {
-  position: absolute;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.service-label {
-  cursor: pointer;
-  display: block;
-}
-
-.service-card {
-  border: 2px solid #e9ecef;
+.progress-steps .step-item {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
   border-radius: 12px;
-  padding: 1.5rem;
   background: white;
+  border: 2px solid #e9ecef;
   transition: all 0.3s ease;
 }
 
-.service-checkbox:checked + .service-label .service-card {
-  border-color: #ffc107;
-  background: rgba(255, 193, 7, 0.1);
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+.progress-steps .step-item.active {
+  border-color: var(--gold-primary);
+  background: rgba(212, 175, 55, 0.05);
 }
 
-.service-header {
+.progress-steps .step-number {
   display: flex;
-  justify-content: between;
-  align-items: flex-start;
-  margin-bottom: 1rem;
-}
-
-.service-description {
-  font-size: 0.9rem;
-}
-
-.service-duration {
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #e9ecef;
   color: #6c757d;
+  border-radius: 50%;
+  font-weight: 700;
+  margin-right: 1rem;
+  transition: all 0.3s ease;
+}
+
+.progress-steps .step-item.active .step-number {
+  background: var(--gradient-gold);
+  color: var(--primary-dark);
+}
+
+.progress-steps .step-title {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.progress-steps .step-subtitle {
+  color: var(--text-muted);
   font-size: 0.85rem;
 }
+
+.service-checkbox:checked + .service-label .service-card-selection {
+  border-color: var(--gold-primary) !important;
+  background: rgba(212, 175, 55, 0.1) !important;
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.service-checkbox:checked + .service-label .service-check i {
+  opacity: 1 !important;
+}
+
+.form-section {
+  position: relative;
+}
+
+.form-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--gradient-gold);
+  border-radius: 2px;
+}
+
+.barber-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 768px) {
+  .progress-steps .step-item {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .progress-steps .step-number {
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+  }
+  
+  .action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .action-buttons .btn {
+    width: 100%;
+  }
+}
 </style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const checkboxes = document.querySelectorAll('.service-checkbox');
+  const summary = document.querySelector('.services-summary');
+  const servicesList = document.querySelector('.services-list');
+  const totalPrice = document.querySelector('.total-price');
+  const totalDuration = document.querySelector('.total-duration');
+  
+  function updateSummary() {
+    const selected = Array.from(checkboxes).filter(cb => cb.checked);
+    
+    if (selected.length === 0) {
+      summary.style.display = 'none';
+      return;
+    }
+    
+    summary.style.display = 'block';
+    
+    let total = 0;
+    let duration = 0;
+    let html = '';
+    
+    selected.forEach(checkbox => {
+      const name = checkbox.dataset.name;
+      const price = parseFloat(checkbox.dataset.price);
+      const serviceDuration = parseInt(checkbox.dataset.duration);
+      
+      html += `<div class="service-summary-item d-flex justify-content-between align-items-center mb-2 p-2 rounded" style="background: rgba(212, 175, 55, 0.1);">
+                 <span class="fw-bold">${name}</span>
+                 <span class="text-gold fw-bold">R$ ${price.toFixed(2).replace('.', ',')}</span>
+               </div>`;
+      
+      total += price;
+      duration += serviceDuration;
+    });
+    
+    servicesList.innerHTML = html;
+    totalPrice.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+    
+    const hours = Math.floor(duration / 60);
+    const minutes = duration % 60;
+    let durationText = '';
+    if (hours > 0) {
+      durationText += `${hours}h `;
+    }
+    if (minutes > 0) {
+      durationText += `${minutes}min`;
+    }
+    totalDuration.textContent = durationText || '0min';
+  }
+  
+  checkboxes.forEach(checkbox => {
+    checkbox.addEventListener('change', updateSummary);
+  });
+  
+  // Update progress steps based on form completion
+  function updateProgressSteps() {
+    const steps = document.querySelectorAll('.progress-steps .step-item');
+    const barberSelected = document.querySelector('#appointment_barber_id').value;
+    const dateSelected = document.querySelector('#appointment_scheduled_at').value;
+    const servicesSelected = document.querySelectorAll('.service-checkbox:checked').length > 0;
+    
+    // Step 1
+    if (barberSelected && dateSelected) {
+      steps[0].classList.add('active');
+    }
+    
+    // Step 2
+    if (servicesSelected) {
+      steps[1].classList.add('active');
+    }
+    
+    // Step 3
+    if (barberSelected && dateSelected && servicesSelected) {
+      steps[2].classList.add('active');
+    }
+  }
+  
+  // Listen for form changes
+  document.querySelector('#appointment_barber_id').addEventListener('change', updateProgressSteps);
+  document.querySelector('#appointment_scheduled_at').addEventListener('change', updateProgressSteps);
+  checkboxes.forEach(checkbox => {
+    checkbox.addEventListener('change', updateProgressSteps);
+  });
+});
+</script>
