@@ -6,7 +6,7 @@ ruby '3.2.9'
 # Core Rails gems
 gem 'rails', '~> 7.0.4'
 gem 'pg', '~> 1.4'
-gem 'puma', '~> 5.0'
+gem 'puma', '~> 7.1'
 gem 'sass-rails', '>= 6'
 #gem 'webpacker', '~> 5.0'
 gem 'turbo-rails'
